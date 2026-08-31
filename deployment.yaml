@@ -20,6 +20,20 @@ spec:
       containers:
         - name: website
           image: samedaz/devops-website:1.0
+
+          env:
+            - name: WEBSITE_ENVIRONMENT
+              valueFrom:
+                configMapKeyRef:
+                  name: devops-website-config
+                  key: WEBSITE_ENVIRONMENT
+
+            - name: WEBSITE_VERSION
+              valueFrom:
+                configMapKeyRef:
+                  name: devops-website-config
+                  key: WEBSITE_VERSION
+
           ports:
             - containerPort: 80
 
