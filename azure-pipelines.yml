@@ -9,6 +9,11 @@ variables:
 
 steps:
 
+- script: |
+    test -f index.html
+    grep -q "Hello from Docker!" index.html
+  displayName: 'Test website'
+
 - task: Docker@2
   displayName: 'Build and push Docker image'
   inputs:
