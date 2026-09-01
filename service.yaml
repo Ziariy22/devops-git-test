@@ -3,6 +3,7 @@ kind: Service
 
 metadata:
   name: devops-website-service
+  namespace: dev
 
 spec:
   selector:

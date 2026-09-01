@@ -3,6 +3,8 @@ kind: ConfigMap
 
 metadata:
   name: devops-website-config
+  namespace: dev
+
 
 data:
   WEBSITE_ENVIRONMENT: "development"

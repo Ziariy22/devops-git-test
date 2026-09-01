@@ -3,6 +3,8 @@ kind: HorizontalPodAutoscaler
 
 metadata:
   name: devops-website
+  namespace: dev
+
 
 spec:
   scaleTargetRef:

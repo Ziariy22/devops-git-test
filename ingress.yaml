@@ -3,6 +3,8 @@ kind: Ingress
 
 metadata:
   name: devops-website-ingress
+  namespace: dev
+
 
 spec:
   ingressClassName: nginx
