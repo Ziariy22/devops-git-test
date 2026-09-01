@@ -34,6 +34,12 @@ spec:
                   name: devops-website-config
                   key: WEBSITE_VERSION
 
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: devops-website-secret
+                  key: API_KEY
+
           ports:
             - containerPort: 80
 
