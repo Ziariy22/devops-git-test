@@ -9,11 +9,24 @@ variables:
 
 steps:
 
+# 1. Website testen
 - script: |
     test -f index.html
     grep -q "Hello from Docker!" index.html
   displayName: 'Test website'
 
+# 2. Helm installieren
+- task: HelmInstaller@1
+  displayName: 'Install Helm'
+  inputs:
+    helmVersionToInstall: 'latest'
+
+# 3. Helm Chart prüfen
+- script: |
+    helm lint ./helm-devops-website
+  displayName: 'Helm Lint'
+
+# 4. Docker Image bauen und zu Docker Hub pushen
 - task: Docker@2
   displayName: 'Build and push Docker image'
   inputs:
