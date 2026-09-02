@@ -2,7 +2,7 @@ replicaCount: 1
 
 image:
   repository: samedaz/devops-website
-  tag: "2.0"
+  tag: "latest"
   pullPolicy: IfNotPresent
 
 service:
@@ -32,3 +32,6 @@ ingress:
 config:
   environment: dev
   version: "2.0"
+
+secret:
+  apiKey: ""

@@ -28,6 +28,25 @@ spec:
               containerPort: 80
               protocol: TCP
 
+          env:
+            - name: WEBSITE_ENVIRONMENT
+              valueFrom:
+                configMapKeyRef:
+                  name: devops-website-config
+                  key: WEBSITE_ENVIRONMENT
+
+            - name: WEBSITE_VERSION
+              valueFrom:
+                configMapKeyRef:
+                  name: devops-website-config
+                  key: WEBSITE_VERSION
+
+            - name: API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: devops-website-secret
+                  key: API_KEY
+
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
 
